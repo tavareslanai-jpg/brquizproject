@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BR Expressions Quiz</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Reset básico */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Press Start 2P", cursive;
+      }
+
+      body {
+        background: linear-gradient(
+          to bottom,
+          #f4e542,
+          #009739,
+          #002776
+        ); /* Cores do Brasil */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 20px;
+        color: #fff;
+        animation: fadeIn 2s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 80px;
+        text-align: center;
+        text-shadow: 2px 2px #000;
+      }
+
+      h2 {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .quiz-card {
+        background-color: #bdd3ea; /* verde claro */
+        border-radius: 15px;
+        padding: 20px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .quiz-card:hover {
+        transform: scale(1.05);
+        box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.7);
+      }
+
+      .question {
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+
+      .answers {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .answers button {
+        background: linear-gradient(to right, #5caf53, #00bfff);
+        color: white;
+        border: none;
+        border-radius: 90px;
+        padding: 10px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        font-family: "Press Start 2P", cursive;
+        transition: transform 0.3s, background 0.3s;
+      }
+
+      .answers button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(to right, #00bfff, #1e90ff);
+      }
+
+      .feedback {
+        margin-top: 15px;
+        font-size: 0.8rem;
+        min-height: 40px;
+      }
+
+      .progress-bar {
+        height: 20px;
+        background-color: #64ba85;
+        border-radius: 10px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress {
+        height: 100%;
+        background-color: #f4e542;
+        width: 0%;
+        transition: width 0.5s;
+      }
+
+      .score-container {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>BR Expressions Quiz</h1>
+    <h2>See how % Brazilian you are!</h2>
+
+    <div class="quiz-card" id="quiz-card">
+      <div class="question" id="question"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+
+    <div class="score-container" id="score-container" style="display: none">
+      <h2 id="score-text"></h2>
+    </div>
+
+    <script>
+      const quizData = [
+        {
+          question: "What does 'Chutar o balde' mean? ⚽",
+          options: [
+            "To kick the bucket (die)",
+            "To give up or lose patience",
+            "To play football",
+            "To spill water",
+          ],
+          answer: 1,
+          explanation:
+            "It literally means 'kick the bucket' but in Brazilian Portuguese it means 'to give up or lose patience'. 😅",
+        },
+        {
+          question: "What does 'Pisar na bola' mean? 👟",
+          options: [
+            "Step on the ball in football",
+            "Make a mistake or fail",
+            "Dance awkwardly",
+            "Hit someone",
+          ],
+          answer: 1,
+          explanation:
+            "Literally 'step on the ball', it means 'to mess up or make a mistake'. ⚠️",
+        },
+        {
+          question: "What does 'Ficar de molho' mean? 🛀",
+          options: [
+            "To marinate food",
+            "To stay in bed sick or resting",
+            "To soak clothes",
+            "To relax in the sun",
+          ],
+          answer: 1,
+          explanation:
+            "It means 'to stay in bed resting or sick'. Not about food! 🤒",
+        },
+        {
+          question: "What does 'Queimar a língua' mean? 🔥👅",
+          options: [
+            "To burn your tongue literally",
+            "To eat spicy food",
+            "To regret something said",
+            "To talk too much",
+          ],
+          answer: 2,
+          explanation:
+            "It literally means 'burn the tongue' but is used when you regret something you said. 😬",
+        },
+        {
+          question: "What does 'Encher linguiça' mean? 🌭",
+          options: [
+            "Fill a sausage",
+            "Talk too much without content",
+            "Cook sausages",
+            "Sleep a lot",
+          ],
+          answer: 1,
+          explanation:
+            "Literally 'fill sausage', it means to speak too much without saying anything useful. 😅",
+        },
+        {
+          question: "What does 'Fazer vaquinha' mean? 🐄💰",
+          options: [
+            "Make a cow",
+            "Pool money together",
+            "Go to a farm",
+            "Cheat someone",
+          ],
+          answer: 1,
+          explanation:
+            "It means 'to gather money collectively' for something. 🤑",
+        },
+        {
+          question: "What does 'Chorar sobre o leite derramado' mean? 🥛😭",
+          options: [
+            "Cry over spilled milk",
+            "Clean milk spill",
+            "Regret something irreversible",
+            "Start crying suddenly",
+          ],
+          answer: 2,
+          explanation:
+            "Like in English, it means 'regret something that cannot be changed'. 😢",
+        },
+        {
+          question: "What does 'Dar com a língua nos dentes' mean? 👄🦷",
+          options: [
+            "Speak the truth",
+            "Reveal a secret",
+            "Brush teeth",
+            "Whistle loudly",
+          ],
+          answer: 1,
+          explanation:
+            "It literally is 'give with the tongue on the teeth' but means 'to reveal a secret'. 🤫",
+        },
+        {
+          question: "What does 'Ficar na pindaíba' mean? 💸",
+          options: [
+            "Stay poor or broke",
+            "Sit awkwardly",
+            "Be lazy",
+            "Travel a lot",
+          ],
+          answer: 0,
+          explanation: "It means 'to be broke' or in financial trouble. 😬",
+        },
+        {
+          question: "What does 'Engolir sapo' mean? 🐸",
+          options: [
+            "Swallow a frog literally",
+            "Accept something unpleasant",
+            "Eat fast",
+            "Be brave",
+          ],
+          answer: 1,
+          explanation:
+            "It means 'to accept something unpleasant without complaining'. 🤐",
+        },
+        {
+          question: "What does 'Ficar de pernas pro ar' mean? 🙃",
+          options: ["Stand upside down", "Be in chaos", "Lie down", "Dance"],
+          answer: 1,
+          explanation:
+            "Literally 'legs in the air', it refers to being in disarray or chaos. 😵",
+        },
+        {
+          question: "What does 'Dar uma mãozinha' mean? 🤝",
+          options: [
+            "Give a little help",
+            "Shake hands",
+            "Wave",
+            "Pat on the back",
+          ],
+          answer: 0,
+          explanation: "It means 'to give someone a hand/help'. 👍",
+        },
+        {
+          question: "What does 'Fazer tempestade em copo d'água' mean? 🌪️🥛",
+          options: [
+            "Make a storm in a glass of water",
+            "Exaggerate small problems",
+            "Drink too fast",
+            "Wash glass violently",
+          ],
+          answer: 1,
+          explanation:
+            "Literally 'storm in a glass of water', it means to exaggerate minor issues. 😅",
+        },
+        {
+          question: "What does 'Ter o rei na barriga' mean? 👑🤰",
+          options: [
+            "Be arrogant or spoiled",
+            "Have royal blood",
+            "Be pregnant",
+            "Be proud of achievements",
+          ],
+          answer: 0,
+          explanation: "It means 'to be arrogant or act superior'. 😏",
+        },
+        {
+          question: "What does 'Ficar a ver navios' mean? 🚢",
+          options: [
+            "Watch ships",
+            "Be disappointed",
+            "Go to the port",
+            "Be surprised",
+          ],
+          answer: 1,
+          explanation:
+            "Literally 'see ships', it means 'to be left disappointed or empty-handed'. 😞",
+        },
+        {
+          question: "What does 'Pagar o pato' mean? 🦆💸",
+          options: [
+            "Pay the duck",
+            "Take the blame for something",
+            "Buy food",
+            "Be unlucky",
+          ],
+          answer: 1,
+          explanation:
+            "It means 'to take the blame for someone else's mistake'. 😅",
+        },
+        {
+          question: "What does 'Estar com a faca e o queijo na mão' mean? 🔪🧀",
+          options: [
+            "Be fully prepared and in control",
+            "Eat well",
+            "Cook alone",
+            "Be aggressive",
+          ],
+          answer: 0,
+          explanation:
+            "Literally 'have the knife and cheese in hand', means to have everything under control. 😎",
+        },
+        {
+          question: "What does 'Chover no molhado' mean? ☔",
+          options: [
+            "Do something redundant",
+            "Rain a lot",
+            "Be in trouble",
+            "Cry",
+          ],
+          answer: 0,
+          explanation:
+            "Literally 'rain on the wet', it means 'to do something redundant'. 🤦‍♂️",
+        },
+        {
+          question: "What does 'Dar nó em pingo d’água' mean? 💧",
+          options: [
+            "Do the impossible",
+            "Tie water",
+            "Solve a problem",
+            "Meditate",
+          ],
+          answer: 0,
+          explanation: "It means 'to do the impossible'. 🤯",
+        },
+        {
+          question: "What does 'Fazer das tripas coração' mean? 💓",
+          options: [
+            "Make a great effort despite difficulties",
+            "Operate surgery",
+            "Be emotional",
+            "Eat heart",
+          ],
+          answer: 0,
+          explanation:
+            "It means 'to make a big effort despite difficulties'. 💪",
+        },
+      ];
+
+      let currentQuestion = 0;
+      let score = 0;
+
+      const questionEl = document.getElementById("question");
+      const answersEl = document.getElementById("answers");
+      const feedbackEl = document.getElementById("feedback");
+      const progressEl = document.getElementById("progress");
+      const quizCard = document.getElementById("quiz-card");
+      const scoreContainer = document.getElementById("score-container");
+      const scoreText = document.getElementById("score-text");
+
+      function loadQuestion() {
+        const q = quizData[currentQuestion];
+        questionEl.textContent = q.question;
+        answersEl.innerHTML = "";
+        feedbackEl.textContent = "";
+        q.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.textContent = option;
+          button.onclick = () => selectAnswer(index);
+          answersEl.appendChild(button);
+        });
+        progressEl.style.width = `${
+          (currentQuestion / quizData.length) * 100
+        }%`;
+      }
+
+      function selectAnswer(index) {
+        const q = quizData[currentQuestion];
+        if (index === q.answer) {
+          score++;
+          feedbackEl.textContent = `✅ Correct!`;
+        } else {
+          feedbackEl.textContent = `❌ Wrong! ${q.explanation}`;
+        }
+        // Bloquear botões
+        Array.from(answersEl.children).forEach((btn) => (btn.disabled = true));
+
+        setTimeout(() => {
+          currentQuestion++;
+          if (currentQuestion < quizData.length) {
+            loadQuestion();
+          } else {
+            showScore();
+          }
+        }, 10000); // 10 segundos antes de próxima pergunta
+      }
+
+      function showScore() {
+        quizCard.style.display = "none";
+        scoreContainer.style.display = "block";
+        const percent = Math.round((score / quizData.length) * 100);
+        let message = "";
+        if (percent <= 40)
+          message = "Ainda está muito gringo, tem que estudar mais. 😅";
+        else if (percent <= 60)
+          message = "Nada mal, já está quase um brasileiro! 😎";
+        else message = "Mandou bem, já pode se considerar um brasileiro! 🎉";
+        scoreText.innerHTML = `You scored ${percent}%<br>${message}`;
+      }
+
+      loadQuestion();
+    </script>
+  </body>
+</html>
